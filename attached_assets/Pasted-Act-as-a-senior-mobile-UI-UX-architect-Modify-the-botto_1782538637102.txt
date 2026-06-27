@@ -1,0 +1,22 @@
+Act as a senior mobile UI/UX architect. Modify the bottom camera controls to implement a clean, balanced two-button primary layout with an contextual gallery action sub-menu. Follow these strict layout, padding, and behavioral rules:
+
+### 1. Re-Balanced Primary Bottom Bar Layout
+Replace the previous 5-button layout with a hyper-focused, perfectly balanced primary row containing 3 main target zones, aligning perfectly with Material 4 structural balance:
+- **Left Zone (The Gallery Trigger):** A circular preview thumbnail of the last captured image. This acts as the entry point to the Gallery. Label text underneath: "Gallery".
+- **Center Zone (The Shutter):** The main white capture button with its outer ring. This remains the largest, most prominent element centered perfectly on the screen's X-axis.
+- **Right Zone (Settings/Features Shortcut):** A balanced utility shortcut (e.g., the Template or Locations icon) to visually counterweight the Gallery button on the left.
+
+### 2. Contextual Gallery Interface Overlay (The Sub-Menu)
+When the user taps the Left Zone ("Gallery" preview), a beautifully animated, flat bottom sheet or modal overlay slides up smoothly. 
+- **The Visual Backdrop:** The main image from the gallery occupies the upper view canvas. 
+- **The Bottom Action Ribbon:** At the absolute bottom of this gallery view, create an evenly spaced horizontal menu bar with high-contrast line icons and small, crisp text underneath.
+- **The Action Buttons (Evenly Distributed):**
+  1. **Share:** A standard share/outbox node icon. Tapping triggers the native device share sheet.
+  2. **Mark/Edit:** A pencil or tag icon. Allows drawing over the photo or adding custom text notes.
+  3. **Delete:** A clean trash can outline icon. Uses a subtle red accent color (`#FF4D4D`) on active press states to indicate a destructive action.
+  4. **Back to Camera:** A simple left chevron or cross icon on the far left or right to easily dismiss the gallery overlay and instantly resume the native camera preview stream.
+
+### 3. Spatial Balancing & Alignment Constraints
+- **Flex Distribution:** Use a `flex-row` with `justify-content: space-around` or `space-between` combined with precise horizontal padding (`px-6` or `24px`) to ensure the Gallery button and the Right shortcut button sit exactly equidistant from the central Shutter button.
+- **No Text Collision:** All labels ("Gallery", "Share", "Delete") must use a locked font size (`text-xs` / `11px`) with `allowFontScaling={false}` to guarantee text never overflows its touch target bounding box.
+- **Animation Safety:** Ensure the Gallery modal transition utilizes hardware-accelerated transitions (e.g., `useNativeDriver: true` in React Native or Framer Motion transforms) to prevent the camera preview stream from stuttering or freezing when switching states.
