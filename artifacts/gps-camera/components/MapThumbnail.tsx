@@ -1,6 +1,6 @@
 import React from "react";
-import { StyleSheet } from "react-native";
-import MapView, { Marker } from "react-native-maps";
+import { View, Text, StyleSheet } from "react-native";
+import { MaterialIcons } from "@expo/vector-icons";
 
 interface Props {
   latitude: number;
@@ -9,30 +9,37 @@ interface Props {
 
 export default function MapThumbnail({ latitude, longitude }: Props) {
   return (
-    <MapView
-      style={StyleSheet.absoluteFill}
-      mapType="satellite"
-      region={{
-        latitude,
-        longitude,
-        latitudeDelta: 0.003,
-        longitudeDelta: 0.003,
-      }}
-      scrollEnabled={false}
-      zoomEnabled={false}
-      rotateEnabled={false}
-      pitchEnabled={false}
-      showsUserLocation={false}
-      showsPointsOfInterest={false}
-      showsBuildings={false}
-      showsCompass={false}
-      showsScale={false}
-      showsTraffic={false}
-    >
-      <Marker
-        coordinate={{ latitude, longitude }}
-        anchor={{ x: 0.5, y: 1 }}
-      />
-    </MapView>
+    <View style={styles.container}>
+      <MaterialIcons name="location-pin" size={28} color="#FFCC00" />
+      <Text style={styles.lat} numberOfLines={1} allowFontScaling={false}>
+        {latitude.toFixed(5)}°
+      </Text>
+      <Text style={styles.lng} numberOfLines={1} allowFontScaling={false}>
+        {longitude.toFixed(5)}°
+      </Text>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#1a1a1a",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 2,
+    padding: 4,
+  },
+  lat: {
+    color: "#fff",
+    fontSize: 9,
+    fontWeight: "700",
+    textAlign: "center",
+  },
+  lng: {
+    color: "#aaa",
+    fontSize: 9,
+    fontWeight: "400",
+    textAlign: "center",
+  },
+});
