@@ -58,7 +58,6 @@
   "dependencies": {
     "expo-camera": "^17.0.10",
     "expo-media-library": "^18.2.1",
-    "react-native-maps": "1.18.0",
-    "react-native-view-shot": "^4.0.3"
+    "react-native-maps": "1.18.0"
   }
 }
