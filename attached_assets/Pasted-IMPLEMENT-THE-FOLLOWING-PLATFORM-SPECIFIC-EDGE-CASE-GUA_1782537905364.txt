@@ -1,0 +1,65 @@
+IMPLEMENT THE FOLLOWING PLATFORM-SPECIFIC EDGE-CASE GUARDS:
+
+
+
+1. CAMERA COMPONENT & PERMISSION LIFECYCLE HOOKS
+
+   - Native Device Crash Prevention: Do not initialize the camera hardware preview layer directly on mount. Wrap the initialization in an asynchronous permission check handler (`Camera.requestCameraPermissionsAsync()` or native equivalent).
+
+   - If permissions are denied, render a beautifully styled Material 3/4 full-screen fallback page with a clear button linking directly to the system settings page (`Linking.openSettings()`).
+
+   - App State Lifecycle: Monitor system lifecycle changes (Active vs Background). When the app goes to the background, explicitly pause the camera session/stream to free up the hardware sensor and prevent memory-leak battery drain.
+
+
+
+2. ACCESSIBILITY & SYSTEM FONT SCALING GUARD
+
+   - Text Explosion Prevention: Mobile operating systems allow users to scale up system font sizes for accessibility. If a user has large text enabled, it will break the fixed sizing of the GPS Info Card and cause severe text overlap.
+
+   - Fix: For React Native, set `allowFontScaling={false}` on all `<Text>` components inside the GPS Info Card. Alternatively, wrap the right-side text column in an auto-scrolling `<ScrollView>` or use dynamic text sizing formulas (`adjustsFontSizeToFit={true}`).
+
+
+
+3. MEMORY ALLOCATION FOR IMAGE OVERLAYS
+
+   - Out of Memory (OOM) Protection: Merging high-resolution images with maps in a canvas environment causes frequent out-of-memory crashes on low-to-mid-tier devices.
+
+   - Fix: Immediately after caching and saving the final compiled JPEG to the system camera roll/gallery, invoke garbage collection hooks or clear the local temp image cache URI to keep memory usage flat.
+
+
+
+4. NETWORK OFFLINE / GPS TIMEOUT SYSTEM
+
+   - Fallback State: If the user captures a photo inside a building where GPS signals drop or internet is offline (preventing the Google Satellite map from loading):
+
+     - Do not display an empty white box or crash.
+
+     - Implement an offline cache system that uses the last known valid coordinates, or replace the map segment with a clean "GPS Signal Searching..." compass icon indicator placeholder. CRITICAL EXECUTION RULES — DO NOT VIOLATE:
+
+
+
+1. NO PLACEHOLDERS: Generate 100% complete, copy-pasteable code blocks. Do not use comments like "// Map implementation goes here" or "// Implement capture logic later". Write out every single function, layout component, and styling class completely.
+
+
+
+2. STATE MANAGEMENT FOR REAL-TIME UPDATE: 
+
+   - Implement a reactive state machine for the metadata (latitude, longitude, formatted address, and timestamp). 
+
+   - The timestamp must update dynamically down to the second until the shutter button is pressed. 
+
+   - Upon capture, freeze the current state data and pass it into the image-flattening compiler so that the data baked onto the image matches the exact millisecond of the capture preview.
+
+
+
+3. EXPLICIT TAILWIND / CSS INLINE OVERRIDES:
+
+   - To guarantee zero overlapping, use explicit absolute pixel dimensions for the footer bars instead of percentage-based heights (e.g., set the Shutter Control Bar wrapper to a fixed height like `h-32` or `128px`).
+
+   - Use `pointer-events-none` on the floating GPS card wrapper, but `pointer-events-auto` on the inner card contents so that if a user accidentally taps the text space, it doesn't block the underlying native camera preview focus rings.
+
+
+
+4. ASPECT RATIO GUARD:
+
+   - Ensure the layout wrapper enforces standard mobile aspect ratios (16:9 or 4:3 viewports) for the camera stream view, applying `object-cover` or native resizing modes so elements do not warp or break alignment across different phone models.

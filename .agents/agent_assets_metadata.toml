@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "GKFzX_8JlySey9q1mk6c6"
+uri = "file://artifacts/gps-camera/assets/images/icon.png"
+type = "image"
+title = "gps camera icon"

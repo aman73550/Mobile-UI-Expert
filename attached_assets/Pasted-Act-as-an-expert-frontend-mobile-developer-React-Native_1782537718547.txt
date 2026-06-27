@@ -1,0 +1,58 @@
+Act as an expert frontend mobile developer (React Native / Tailwind CSS / Expo). Your task is to generate the exact UI layout, styling, and positioning shown in the provided specification for a custom GPS Camera interface. 
+
+Follow these absolute design guidelines to match the reference image perfectly:
+
+### 1. Base Layout & Structure
+- **Container:** Full-screen viewport with a black background. The camera preview acts as the main background layer.
+- **Overlays:** All UI elements (Top Header, GPS Info Card, Mode Selector, Shutter Controls) must be positioned absolutely over the camera preview layer.
+
+### 2. Top Action Bar
+- **Position:** Positioned absolutely at the top of the screen (`top: 0`), spanning full width.
+- **Background:** Semi-transparent dark overlay (`rgba(0, 0, 0, 0.3)`).
+- **Icons:** A horizontal row of line-art action icons spaced evenly across the top:
+  1. Flash toggle icon
+  2. Aspect ratio / Grid icon
+  3. Note/Stamp icon
+  4. Horizon/Level indicator icon
+  5. Audio/Timer icon
+  6. Settings gear icon
+
+### 3. The GPS Info Overlay Card
+- **Position:** Absolute positioning floating just above the camera controls on the lower half of the viewport.
+- **Background:** Solid dark charcoal/black with a subtle opacity (`rgba(25, 25, 25, 0.85)`).
+- **Layout Split:** A two-column horizontal layout inside the card:
+  - **Left Column (Map Thumbnail):** A square bounding box displaying a satellite Google Map view. Features a standard red map pin icon dropped exactly in the center.
+  - **Right Column (Metadata Text):**
+    - **Header Line:** High-contrast white text, bold, larger font size. Text: "Domariyaganj, Uttar Pradesh, India 🇮🇳"
+    - **Sub-text Block:** Smaller, muted grey/silver text (`#A0A0A0`) displaying:
+      - Short location code & full address line ("6m32+f7f, Domariyaganj, Uttar Pradesh 272189, India")
+      - Latitude and Longitude coordinates ("Lat 27.203641° Long 82.651088°")
+      - Date, Time, and Timezone string ("Saturday, 27/06/2026 10:44 AM GMT +05:30")
+- **Watermark Tag:** A tiny floating dark pill/badge sits exactly on the top-right corner of the GPS Card with a small logo and the text "GPS Map Camera" in a light font.
+
+### 4. Camera Controls & Navigation (Bottom Section)
+Positioned absolutely at the bottom of the screen against a solid black backdrop block.
+
+- **Zoom Selector Layer:**
+  - Floating right above the mode slider.
+  - Features three text buttons: `0.6x`, `1x`, `2x`.
+  - The active selection (`1x`) must be perfectly centered and enclosed in a bright solid yellow circle (`#FFCC00`) with dark text inside.
+
+- **Mode Selector Slider:**
+  - A horizontal swipable text menu: `LOCATION SHARE`, `PHOTO`, `VIDEO`, `REPORTING`.
+  - Uppercase letters, bold typography.
+  - The active mode (`PHOTO`) is wrapped in a bright yellow capsule background (`#FFCC00`) with crisp black text. Unselected modes are muted light gray text.
+
+- **Primary Shutter Bar:**
+  - Positioned at the very bottom, evenly spacing 5 distinct interactive elements:
+    1. **Preview:** A circular frame showing a blurred or thumbnail preview image with the label "Preview" directly underneath in small white font.
+    2. **Locations:** A map marker pin icon with the label "Locations" underneath.
+    3. **Shutter Button (Center):** A large, prominent crisp white circle surrounded by a thin, perfectly spaced white outer ring gap. No label text underneath.
+    4. **Storage:** A classic file folder outline icon with the label "Storage" underneath.
+    5. **Template:** A 2x2 grid layout of small square outlines. Includes a bright red circular notification badge sitting on the top right corner of the icon containing the number '1'. Labeled "Template" underneath.
+
+### 5. Color Palette & Typography
+- **Primary Yellow Accent:** `#FFCC00` (Used for active buttons/capsules).
+- **Text Primary:** Pure White (`#FFFFFF`) for active/important text.
+- **Text Secondary:** Silver/Gray (`#A0A0A0`) for metadata and labels.
+- **Font-Family:** Clean, modern, highly legible Sans-Serif (like Inter or Roboto).

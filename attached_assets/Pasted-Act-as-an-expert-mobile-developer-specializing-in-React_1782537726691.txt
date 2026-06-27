@@ -1,0 +1,26 @@
+Act as an expert mobile developer specializing in React Native, Expo, and Native Image Manipulation. Implement the image capture and processing logic to match the output shown in "WhatsApp Image 2026-06-27 at 10.46.38 AM (1).jpeg".
+
+When the user clicks the central shutter capture button, the app must not just save the raw camera stream. It must dynamically overlay, flatten, and burn the custom GPS metadata card directly onto the final output image file before saving it to storage.
+
+### 1. The Compositing / Flattening Logic
+- **Method:** Use a canvas-based approach (e.g., HTML5 Canvas, Expo GL, or `react-native-view-shot`) to capture the exact layout bounding box.
+- **Background Layer:** The full-resolution raw captured photo from the camera sensor serves as the bottom layer.
+- **Overlay Layer:** Render the exact GPS info stamp layout dynamically on top of the image before committing the write to the device's storage.
+
+### 2. Geo-Tag Overlay Specifications (Output Image)
+As shown in "WhatsApp Image 2026-06-27 at 10.46.38 AM (1).jpeg", the overlay card must look identical to the preview but flatten cleanly:
+- **Card Background Transparency:** The background container of the text details must use a dark charcoal/black with a strict semi-transparency setting (`rgba(25, 25, 25, 0.75)` to `rgba(25, 25, 25, 0.8)`). The underlying texture of the photo must be subtly visible through this dark badge.
+- **Card Layout:** 
+  - Placed securely at the bottom edge of the image canvas.
+  - **Left Side:** A sharp, square Google Satellite view map snippet containing a bright red pin exactly in the center. The "Google" logo watermark must reside cleanly in the lower-left corner of this map frame.
+  - **Right Side:** High-contrast text stacked vertically:
+    1. **Primary Text:** "Domariyaganj, Uttar Pradesh, India 🇮🇳" (White, bold, prominent).
+    2. **Address String:** "6m32+f7f, Domariyaganj, Uttar Pradesh 272189, India" (Light grey, small).
+    3. **Coordinates String:** "Lat 27.203643° Long 82.651084°" (Light grey, small).
+    4. **Timestamp String:** "Saturday, 27/06/2026 10:44 AM GMT +05:30" (Light grey, small).
+- **Watermark Badge:** The tiny "GPS Map Camera" badge must sit squarely on top of the right-hand container's upper boundary line.
+
+### 3. Aspect Ratio & Scale Integrity
+- Do not distort or stretch the text or map box when baking them onto different photo aspect ratios (e.g., 4:3 vs 16:9). 
+- Calculate the overlay's scale relative to the final saved picture's pixel resolution (e.g., if saving a 12MP image, scale the font size and padding proportionally so it looks exactly like the crisp presentation in the reference image).
+- Ensure zero loss of font anti-aliasing or text legibility during the flattening process. Save the final compiled asset as a high-quality JPEG wrapper.
